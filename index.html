@@ -89,7 +89,7 @@
   .spin{display:inline-block;width:14px;height:14px;border:2px solid #9ab;border-top-color:#1a6fd4;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:4px}
   @keyframes spin{to{transform:rotate(360deg)}}
   .gpsnote{background:#e8f1fd;border:2px solid #1a6fd4;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;color:#0f3d80;margin-bottom:10px}
-  .mtnote{background:#f1f3f5;border-left:4px solid #868e96;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px;color:#343a40} /* v4.16 名鉄バス注記 */
+  .mtnote{background:#f1f3f5;border-left:4px solid #868e96;border-radius:8px;padding:10px 12px;margin-top:12px;font-size:15px;color:#343a40} /* 名鉄バス注記（2026-12-18） */
   .pickbtn{margin-top:6px;padding:6px 10px;border:0;border-radius:8px;background:#1a6fd4;color:#fff;font-weight:700;font-size:14px}
 </style>
 </head>
@@ -471,7 +471,7 @@ function activePoles(name){ return (nameToPoles[name]||[]).filter(pi=>poleTrips[
 function samePole(a,b){ const x=GD.stops[a], y=GD.stops[b]; return x[0]===y[0] && String(x[3]||'')===String(y[3]||'') && Math.abs(x[1]-y[1])<1e-5 && Math.abs(x[2]-y[2])<1e-5; }
 function dedupePoles(list){ const out=[]; list.forEach(pi=>{ if(!out.some(q=>samePole(q,pi))) out.push(pi); }); return out; }
 
-// ================== 名鉄バス注記（v4.16・2026-12-18） ==================
+// ================== 名鉄バス注記（2026-12-18） ==================
 // 基幹２（新出来町線）の停留所には名鉄バス（本地ヶ原線の基幹バス）も来るが、名鉄バスのオープンデータは未公開（2026-12時点で確認できず）＝このアプリでは判定できない。
 // 「のりば◯に来るバスは全部…安心して」と言い切る画面で名鉄バスに黙っているのは危ないので、注記だけ出す（「乗っていい」とは言わない）。
 // 出す条件＝①停留所名が下の一覧にある ②そののりばに市バスの基幹２が停まる（のりば番号は手で持たず、GTFSから引く） ③降車専用でない
@@ -915,14 +915,14 @@ function render(){
       +'<span class="rtd" data-rtti="'+b.ti+'"></span>'+'</div>'; }); // rtd＝SRTリアルタイムの遅延バッジ差し込み口（2026-08-22）
   html+='</div>';
 
-  const mtN=meitetsuNote(v0.pi); // v4.16：この停留所に名鉄バスも来るか
+  const mtN=meitetsuNote(v0.pi); // 名鉄バス注記（2026-12-18）：この停留所に名鉄バスも来るか
   if(v0.ng.length){
     html+='<div class="ng-title">'+t('nglist')+'</div><div class="buslist ng">';
     v0.ng.slice(0,6).forEach(b=>{ const p=parseHS(b.h);
       html+='<div><span class="rt">'+esc(b.r)+'</span>'+esc(p.d)+(p.v?' <span class="small">'+esc(p.v)+'</span>':'')+'</div>'; });
     html+='</div>';
   } else {
-    html+='<div style="background:var(--green-bg); border-radius:10px; padding:10px 12px; margin-top:12px; font-size:17px">'+t(mtN?'allok_city':'allok', poleLabel(v0.pi), esc(sn(dest)))+'</div>'; // v4.16：名鉄バスも来る停留所では「全部」「安心して」と言い切らない（市バスに限って言う）
+    html+='<div style="background:var(--green-bg); border-radius:10px; padding:10px 12px; margin-top:12px; font-size:17px">'+t(mtN?'allok_city':'allok', poleLabel(v0.pi), esc(sn(dest)))+'</div>'; // 名鉄バス注記（2026-12-18）：名鉄バスも来る停留所では「全部」「安心して」と言い切らない（市バスに限って言う）
   }
   if(mtN) html+='<div class="mtnote">'+t('meitetsu')+'</div>';
   html+='</div>';
